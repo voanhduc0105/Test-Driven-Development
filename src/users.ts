@@ -1,3 +1,5 @@
+import { ERROR_MESSAGES } from "./asset/error-msg";
+
 export type User = {
   id: number;
   name: string;
@@ -10,8 +12,14 @@ export type User = {
   avatar: string | null;
 }
 
+// 
+type RoleT = {
+
+};
+
 export function CreateUser(input: any): User {
-  const CreatedUser = {
+  if (checkEmail(input.email)) {
+    const CreatedUser = {
       id: input.id,
       name: input.name,
       email: input.email,
@@ -21,9 +29,21 @@ export function CreateUser(input: any): User {
       },
       skills: input.skills,
       avatar: input.avatar
-  };
-  return CreatedUser;
+    };
+    return CreatedUser;
+  } else {
+    throw new Error(ERROR_MESSAGES.emailError);
+  }
+
 }
+
+const checkEmail = (inputEmail: string): boolean => {
+  if (typeof(inputEmail) == "string"){
+    return true;
+  } else {
+    return false;
+  }
+};
 
 
 /* export function createUser(input: CreateUserInput): User { ... }
