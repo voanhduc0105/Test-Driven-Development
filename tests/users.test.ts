@@ -40,6 +40,44 @@ describe("user functions", () => {
         };
         expect(() => CreateUser(newUser)).toThrow(ERROR_MESSAGES.emailError)
     });
+
+    it("Shoud have all the keys", () => {
+        const newUser = CreateUser(input);
+        expect(newUser).toHaveProperty("id");
+        expect(newUser).toHaveProperty("name");
+        expect(newUser).toHaveProperty("address");
+        expect(newUser).toHaveProperty("skills");
+        expect(newUser).toHaveProperty("avatar");
+    });
+
+    it("Skills should have length of 2", () => {
+        const newUser = CreateUser(input);
+        expect(newUser.skills).toHaveLength(2);
+    });
+
+    it("Should not be a null, and the ID should be greater than 0", () => {
+        const newUser = CreateUser(input);
+        expect(newUser).toBeDefined();
+        expect(newUser).not.toBeNull();
+        expect(newUser).not.toBeUndefined();
+        expect(newUser.id).toBeGreaterThan(0);
+    });
+
+    it("Skills should include all of the skills in it", () => {
+        const newUser = CreateUser(input);
+        expect(newUser.skills).toContain("C++");
+        expect(newUser.skills).toContain("Python");
+    });
+
+    it("Should be the type of", () => {
+        const newUser = CreateUser(input);
+        expect(newUser.id).toBeTypeOf("number");
+        expect(newUser.name).toBeTypeOf("string");
+        expect(newUser.email).toBeTypeOf("string");
+        expect(newUser.address).toBeTypeOf("object");
+        expect(newUser.avatar).toBeTypeOf("string");
+    })
+
 }); 
 
 
